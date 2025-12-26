@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>AI Gamer Genre Finder</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<meta name="description" content="AI tool for gamers to find their perfect gaming genre. FPS, RPG, Strategy, Casual and more.">
+
+<style>
+body {
+    background: linear-gradient(135deg, #020617, #000);
+    font-family: Arial, sans-serif;
+    color: #e5e7eb;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+}
+
+.card {
+    background: #020617;
+    padding: 25px;
+    border-radius: 15px;
+    width: 360px;
+    box-shadow: 0 0 30px #22c55e;
+}
+
+h1 {
+    text-align: center;
+    color: #22c55e;
+}
+
+p {
+    font-size: 14px;
+    margin-top: 10px;
+}
+
+select, button {
+    width: 100%;
+    padding: 10px;
+    margin-top: 12px;
+    border-radius: 8px;
+    border: none;
+    font-size: 14px;
+}
+
+button {
+    background: #22c55e;
+    color: black;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #16a34a;
+}
+
+.result {
+    margin-top: 15px;
+    text-align: center;
+    font-size: 18px;
+    color: #38bdf8;
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+    <h1>🤖 Gamer AI</h1>
+    <p>Answer a few questions to find your gaming genre</p>
+
+    <select id="q1">
+        <option value="">What do you enjoy most?</option>
+        <option value="action">Fast action</option>
+        <option value="story">Story & characters</option>
+        <option value="thinking">Thinking & planning</option>
+    </select>
+
+    <select id="q2">
+        <option value="">Your favorite pace?</option>
+        <option value="fast">Fast & intense</option>
+        <option value="medium">Balanced</option>
+        <option value="slow">Slow & calm</option>
+    </select>
+
+    <select id="q3">
+        <option value="">You prefer playing?</option>
+        <option value="solo">Solo</option>
+        <option value="team">Team-based</option>
+        <option value="both">Both</option>
+    </select>
+
+    <button onclick="analyze()">Analyze My Genre</button>
+
+    <div class="result" id="result"></div>
+</div>
+
+<script>
+function analyze() {
+    const q1 = document.getElementById("q1").value;
+    const q2 = document.getElementById("q2").value;
+    const q3 = document.getElementById("q3").value;
+    const result = document.getElementById("result");
+
+    if (!q1 || !q2 || !q3) {
+        result.innerText = "Answer all questions!";
+        result.style.color = "orange";
+        return;
+    }
+
+    let genre = "";
+
+    if (q1 === "action" && q2 === "fast") {
+        genre = "🔥 FPS / Battle Royale Gamer";
+    } 
+    else if (q1 === "story" && q3 === "solo") {
+        genre = "📖 RPG / Story Mode Gamer";
+    }
+    else if (q1 === "thinking") {
+        genre = "🧠 Strategy / Simulation Gamer";
+    }
+    else {
+        genre = "🎮 Casual / All-round Gamer";
+    }
+
+    result.innerText = "Your AI Result: " + genre;
+    result.style.color = "#38bdf8";
+}
+</script>
+
+</body>
+</html>
